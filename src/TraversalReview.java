@@ -23,7 +23,17 @@ public class TraversalReview {
      * @return three times the sum of the nodes in the tree
      */
     public static int tripleSum(TreeNode node) {
-        return -1;
+        if (node == null) {
+            return 0;
+        }
+
+        //need to mult prior to recursion so we don't mult too many times!
+        int val = node.data * 3;
+
+        val += tripleSum(node.left);
+        val += tripleSum(node.right);
+
+        return val;
     }
 
     /**
@@ -50,7 +60,19 @@ public class TraversalReview {
      * @return the sum of the positive values in the tree
      */
     public static int positiveSum(TreeNode node) {
-        return -1;
+        if (node == null) {
+            return 0;
+        }
+
+        int val = 0;
+        if (node.data > 0) {
+            val = node.data;
+        }
+
+        val += positiveSum(node.left);
+        val += positiveSum(node.right);
+
+        return val;
     }
 
     /**
@@ -76,7 +98,31 @@ public class TraversalReview {
      * @return
      */
     public static int evenMax(TreeNode node) {
-        return Integer.MIN_VALUE;
+        if (node == null) {
+            return Integer.MIN_VALUE;
+        }
+
+        int val = Integer.MIN_VALUE;
+
+        if (node.data % 2 == 0) {
+            if (node.data > val) {
+                val = node.data;
+            }
+        }
+
+        int leftHighest = evenMax(node.left);
+        int rightHighest = evenMax(node.right);
+
+        //is left bigger than right AND bigger than val
+        if (leftHighest > rightHighest && leftHighest > val) {
+            return leftHighest;
+        }
+
+        if (rightHighest > leftHighest && rightHighest > val) {
+            return rightHighest;
+        }
+
+        return val;
     }
 
     /**
@@ -104,6 +150,34 @@ public class TraversalReview {
      * @return whether all child nodes have strictly greater values than the parents
      */
     public static boolean isIncreasing(TreeNode node) {
+        if (node == null) {
+            return true; //is null
+        }
+        if (node.left == null && node.right == null) {
+            return true; //no children
+        }
+
+        //if left is not null, check it against ourselves
+        if (node.left != null) {
+            if (node.left.data <= node.data) {
+                return false;
+            }
+        }
+
+        //if right is not null, check it against ourselves
+        if (node.right != null) {
+            if (node.right.data <= node.data) {
+                return false;
+            }
+        }
+
+        boolean leftKidsBig = isIncreasing(node.left);
+        boolean rightKidsBig = isIncreasing(node.right);
+
+        if (leftKidsBig == true && rightKidsBig == true) {
+            return true;
+        }
+
         return false;
     } 
 
@@ -130,7 +204,38 @@ public class TraversalReview {
      * @return whether every node has 0 or 2 children
      */
     public static boolean noSingleChildren(TreeNode node) {
-        return false;
+        //this node is null
+        if (node == null) {
+            return true;
+        }
+
+        //no children
+        if (node.left == null && node.right == null) {
+            return true;
+        }
+
+        //left null child
+        if (node.left == null && node.right != null) {
+            return false;
+        }
+
+        //right null child
+        if (node.right == null && node.left != null) {
+            return false;
+        }
+
+        //move down the tree
+        boolean leftNode = noSingleChildren(node.left);
+        boolean rightNode = noSingleChildren(node.right);
+
+        //compare the children
+        if (leftNode != true || rightNode != true) {
+            return false;
+        }
+
+        //return true if you arrive here
+        return true;
+
     }
 
     /**
@@ -156,7 +261,26 @@ public class TraversalReview {
      * @return whether there is it least one zero value in the tree.
      */
     public static boolean hasZero(TreeNode node) {
+        if (node == null) {
+            return false;
+        }
+
+        int magicZero = 0;
+        int thisNum = node.data;
+
+        if (thisNum == magicZero) {
+            return true;
+        }
+
+        boolean leftCheck = hasZero(node.left);
+        boolean rightCheck = hasZero(node.right);
+
+        if (leftCheck == true || rightCheck == true) {
+            return true;
+        }
+
         return false;
+        
     }
 
     /**
@@ -184,6 +308,27 @@ public class TraversalReview {
      * @return whether every value is divisible by k
      */
     public static boolean hasNonDivisible(TreeNode node, int k) {
+        if (node == null) {
+            return false;
+        }
+        if (k == 0) { //can't divide by 0
+            return false;
+        }
+
+        int val = node.data;
+
+        //if it's not 0 then its TRUE that it can't be divided by
+        if (val % k != 0) {
+            return true;
+        }
+
+        boolean leftCheck = hasNonDivisible(node.left, k);
+        boolean rightCheck = hasNonDivisible(node.right, k);
+
+        if (leftCheck == true || rightCheck == true) {
+            return true; //if one of them is true then it's still true
+        }
+
         return false;
     }
 
@@ -210,6 +355,16 @@ public class TraversalReview {
      * @return a string with all the values of the tree concatenated in-order
      */
     public static String concatenate(TreeNode node) {
-        return "";
+        //left root right
+        if (node == null) {
+            return "";
+        }
+        String result = "";
+
+        result += concatenate(node.left);
+        result += node.data;
+        result += concatenate(node.right);
+
+        return result;
     }
 }
