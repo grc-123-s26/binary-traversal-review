@@ -55,9 +55,7 @@ public class TraversalReview {
         if (node == null) return 0;
 
         int currentSum = 0;
-        if (node.data > 0) {
-            currentSum = node.data;
-        }
+        if (node.data > 0) currentSum = node.data;
         return currentSum + positiveSum(node.left) + positiveSum(node.right);
     } 
 
@@ -84,9 +82,14 @@ public class TraversalReview {
      * @return
      */
     public static int evenMax(TreeNode node) {
-        return Integer.MIN_VALUE;
-    }
+        int currentMax = Integer.MIN_VALUE;
+        if (node == null) return currentMax;
 
+        if (node.data > currentMax && node.data % 2 == 0) currentMax = node.data;
+        int leftMax = evenMax(node.left); 
+        int rightMax = evenMax(node.right);
+        return Math.max(Math.max(leftMax, rightMax), currentMax);
+    }
     /**
      * Returns whether all children of every node in a binary tree has a value
      * strictly greater (not equal) than their parent.
