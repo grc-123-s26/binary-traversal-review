@@ -23,7 +23,12 @@ public class TraversalReview {
      * @return three times the sum of the nodes in the tree
      */
     public static int tripleSum(TreeNode node) {
-        return -1;
+        if (node == null) return 0; 
+
+        int left = tripleSum(node.left); 
+        int right = tripleSum(node.right); 
+
+        return 3 * node.data + left + right; 
     }
 
     /**
@@ -50,7 +55,12 @@ public class TraversalReview {
      * @return the sum of the positive values in the tree
      */
     public static int positiveSum(TreeNode node) {
-        return -1;
+        if (node == null) return 0; 
+
+        int left = positiveSum(node.left); 
+        int right = positiveSum(node.right); 
+
+        return node.data > 0 ? node.data + left + right: 0; 
     }
 
     /**
@@ -76,7 +86,12 @@ public class TraversalReview {
      * @return
      */
     public static int evenMax(TreeNode node) {
-        return Integer.MIN_VALUE;
+        if (node == null) return Integer.MIN_VALUE;
+
+        int left = evenMax(node.left); 
+        int right = evenMax(node.right); 
+
+        if ()
     }
 
     /**
