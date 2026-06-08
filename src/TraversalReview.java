@@ -60,7 +60,7 @@ public class TraversalReview {
         int left = positiveSum(node.left); 
         int right = positiveSum(node.right); 
 
-        return node.data > 0 ? node.data + left + right: 0; 
+        return (node.data > 0 ? node.data: 0) + left + right; 
     }
 
     /**
@@ -91,7 +91,9 @@ public class TraversalReview {
         int left = evenMax(node.left); 
         int right = evenMax(node.right); 
 
-        if ()
+        int max = Math.max(right, left); 
+
+        return node.data % 2 == 0 ? Math.max(node.data, max): max; 
     }
 
     /**
@@ -119,7 +121,10 @@ public class TraversalReview {
      * @return whether all child nodes have strictly greater values than the parents
      */
     public static boolean isIncreasing(TreeNode node) {
-        return false;
+        if (node == null || (node.left == null && node.right == null)) return true; 
+        if (node.left != null && node.left.data <= node.data) return false; 
+        if (node.right != null && node.right.data <= node.data) return false; 
+        return isIncreasing(node.left) && isIncreasing(node.right); 
     } 
 
     /**
@@ -145,7 +150,10 @@ public class TraversalReview {
      * @return whether every node has 0 or 2 children
      */
     public static boolean noSingleChildren(TreeNode node) {
-        return false;
+        if (node == null) return true; 
+
+        if (node.left == null && node.right != null || node.left != null && node.right == null) return false; 
+        return noSingleChildren(node.left) && noSingleChildren(node.right);
     }
 
     /**
@@ -171,7 +179,11 @@ public class TraversalReview {
      * @return whether there is it least one zero value in the tree.
      */
     public static boolean hasZero(TreeNode node) {
-        return false;
+        if (node == null) return false; 
+
+        if (node.data == 0) return true; 
+
+        return hasZero(node.left) || hasZero(node.right); 
     }
 
     /**
@@ -199,7 +211,10 @@ public class TraversalReview {
      * @return whether every value is divisible by k
      */
     public static boolean hasNonDivisible(TreeNode node, int k) {
-        return false;
+        if (node == null) return false;
+
+        if (node.data % k != 0) return true; 
+        return hasNonDivisible(node.left, k) || hasNonDivisible(node.right, k);
     }
 
     /**
