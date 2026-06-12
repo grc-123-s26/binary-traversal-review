@@ -236,6 +236,10 @@ public class TraversalReview {
      * @return a string with all the values of the tree concatenated in-order
      */
     public static String concatenate(TreeNode node) {
-        return "";
+        if (node == null) return "";
+        String[] results = {"", ""};
+        results[0] = concatenate(node.left);
+        results[1] = concatenate(node.right);
+        return results[0] + node.data + results[1];
     }
 }
