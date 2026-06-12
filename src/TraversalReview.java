@@ -206,10 +206,11 @@ public class TraversalReview {
      * 
      * @param node the root of the tree
      * @param k the value to check for divisibility by
-     * @return whether every value is divisible by k
+     * @return whether at least one value is not divisible by k
      */
     public static boolean hasNonDivisible(TreeNode node, int k) {
-        return false;
+        if (node == null) return false;
+        return (node.data % k != 0) || hasNonDivisible(node.left, k) || hasNonDivisible(node.right, k);
     }
 
     /**
