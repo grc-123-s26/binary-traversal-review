@@ -115,8 +115,18 @@ public class TraversalReview {
      * @return whether all child nodes have strictly greater values than the parents
      */
     public static boolean isIncreasing(TreeNode node) {
-        return false;
+        return isIncreasing(node, null);
     } 
+
+    public static boolean isIncreasing(TreeNode node, TreeNode parent) {
+        if (node == null) return true;
+
+        int parentData = Integer.MIN_VALUE;
+        if (parent != null) parentData = parent.data;
+
+        if ((node.left == null && node.right == null) && node.data > parentData) return true;
+        return (node.data > parentData) && isIncreasing(node.left, node) && isIncreasing(node.right, node);
+    }
 
     /**
      * Returns whether every node in the tree has either 0 or 2 children.
